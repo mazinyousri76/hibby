@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Georgia', serif;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  width: 90%;
+  max-width: 700px;
+}
+
+/* Envelope wrapper – defines the clickable area */
+.envelope-wrapper {
+  position: relative;
+  width: 280px;
+  height: 270px; /* body 180px + flap 90px */
+  margin: 0 auto;
+  cursor: pointer;
+  /* Optional: add a semi-transparent background to see the clickable area (remove after testing) */
+  /* background: rgba(255,0,0,0.2); */ 
+}
+
+/* The visual envelope (body + flap) */
+.envelope {
+  width: 280px;
+  height: 180px;
+  background: #fff;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border-radius: 8px;
+  transition: transform 0.6s ease;
+  pointer-events: none; /* so clicks go directly to wrapper */
+}
+
+.envelope:before {
+  content: '';
+  position: absolute;
+  top: -90px;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-bottom: 90px solid #fff;
+  pointer-events: none; /* clicks pass through to wrapper */
+}
+
+.open {
+  transform: scale(1.05);
+}
+
+.tap {
+  margin-top: 15px;
+  font-size: 18px;
+  color: white;
+}
+
+.letter {
+  display: none;
+  margin-top: 25px;
+  background: rgba(255,255,255,0.95);
+  padding: 25px;
+  border-radius: 12px;
+  animation: fadeIn 1.2s ease forwards;
+  font-size: 17px;
+  line-height: 1.7;
+  max-height: 70vh;
+  overflow-y: auto;
+  text-align: left;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  margin-top: 0;
+  color: #ff4f87;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Use onclick attribute directly on the wrapper -->
+  <div class="envelope-wrapper" onclick="openLetter()" ontouchstart="openLetter()">
+    <div class="envelope"></div>
+  </div>
+  <div class="tap">Tap the envelope 💌</div>
+
+  <div class="letter" id="letter">
+
+<h2>Hibby,</h2>
+
+<p>From the moment I saw you, I knew you were Nigerian, but that’s not why I fell in love with you.</p>
+
+<p>The first time we met, it felt like we had known each other for decades. You were so funny, energetic, and so effortlessly yourself. I had never been so mesmerized by someone that within the very first day, I knew I wanted to be with you. That day became one of the most important days of my life, because it was the day I met the love of my life.</p>
+
+<p>Sometimes I wish I had worn tinted glasses that day, maybe then I could have protected myself from your <b>beaming</b> personality. Because ever since, the world shifted. Everything became more vibrant. The sky filled with deeper shades of blue, the sun became more alluring, and my heart began to beat with a new purpose, no longer just to keep me alive, but to make sure I get to see you once again.</p>
+
+<p>You changed the way I feel, the way I think, the way I look at life. In such a short amount of time, you became my best friend, my calm, my laughter, and my safe space. With you, I hang onto every word, because I have never heard a sweeter melody. Our silence isn’t empty, and our time doesn’t feel wasted, it feels treasured. I hate not being next to you, but the excitement I feel waiting until we meet again is both my best and worst emotion. And every second spent with you becomes a memory I never want to forget.</p>
+
+<p>You make me want to be better, not out of pressure, but because I want to become the person you deserve. You inspire me to grow, to dream bigger, and to believe more deeply. Loving you has taught me softness and gratitude in ways I never knew before.</p>
+
+<p>So whether it’s in Cilantro, A, Sagat Lagat, or anywhere in this world, I know I will always be smiling, laughing, and completely in awe and daze from looking into your hypnotizing hooded eyes.</p>
+
+<p><b>I love you more than words can carry, more than pages can hold, and more than time can measure. Today, tomorrow, and always, my love.</b></p>
+
+  </div>
+
+</div>
+
+<script>
+function openLetter() {
+  // This function is called directly from the onclick attribute
+  document.querySelector('.envelope').classList.add('open');
+  document.querySelector('.tap').style.display = "none";
+  document.getElementById('letter').style.display = "block";
+}
+</script>
+
+</body>
+</html>
